@@ -88,7 +88,7 @@ function BentoCard({ children, className = "", accent = "#FF9933" }: {
 }) {
   return (
     <motion.div
-      className={`bento-card relative rounded-2xl border border-white/[0.07] bg-[#0d0d14] p-6 overflow-hidden ${className}`}
+      className={`bento-card relative rounded-2xl border border-white/[0.07] bg-[#0d0d14] p-6 overflow-hidden h-full ${className}`}
       whileHover={{ scale: 1.01, borderColor: `${accent}33` }}
       transition={{ duration: 0.2 }}
     >
@@ -111,7 +111,7 @@ export default function LandingPage() {
     { icon: Brain, title: "Gemini AI", desc: "Streaming token-by-token insights powered by Google AI", color: "#3b82f6" },
     { icon: Shield, title: "Multi-Tenant", desc: "Role-based access: Admin & Viewer with dynamic dept switching", color: "#22c55e" },
     { icon: Zap, title: "Real-time", desc: "Instant filter updates with zero page refresh", color: "#a855f7" },
-    { icon: Globe, title: "All India", desc: "Data from 28 states, 8 UTs across agriculture, health & education", color: "#FF6B35" },
+    { icon: Globe, title: "All India", desc: "Data from 28 states across agriculture, health & education", color: "#FF6B35" },
     { icon: BarChart3, title: "Analytics", desc: "Multi-column filtering, fuzzy search, keyboard navigation", color: "#06b6d4" },
   ];
 
@@ -270,7 +270,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Bento Grid Features */}
+      {/* Features */}
       <section id="features" className="py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <Reveal>
@@ -282,10 +282,10 @@ export default function LandingPage() {
             </div>
           </Reveal>
 
-          {/* BENTO GRID */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* ROW 1: Big AI card (2 cols) + 2 stacked small cards (1 col) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
 
-            {/* Big AI card - 2 cols wide */}
+            {/* Big AI card */}
             <Reveal delay={0.1}>
               <BentoCard className="md:col-span-2 min-h-[300px]" accent="#FF9933">
                 <div className="flex items-center gap-3 mb-4">
@@ -317,11 +317,11 @@ export default function LandingPage() {
               </BentoCard>
             </Reveal>
 
-            {/* Right column - 2 stacked cards */}
+            {/* 2 stacked small cards on the right */}
             <div className="flex flex-col gap-4">
               {features.slice(0, 2).map((f, i) => (
                 <Reveal key={i} delay={0.15 + i * 0.05}>
-                  <BentoCard accent={f.color} className="flex-1 min-h-[140px]">
+                  <BentoCard accent={f.color} className="min-h-[140px]">
                     <div className="flex items-start gap-3">
                       <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
                         style={{ background: `${f.color}15` }}>
@@ -336,10 +336,12 @@ export default function LandingPage() {
                 </Reveal>
               ))}
             </div>
+          </div>
 
-            {/* Second row - 3 equal cards */}
+          {/* ROW 2: 3 equal feature cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             {features.slice(2, 5).map((f, i) => (
-              <Reveal key={i} delay={0.25 + i * 0.05}>
+              <Reveal key={i} delay={0.2 + i * 0.05}>
                 <BentoCard accent={f.color} className="min-h-[140px]">
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -354,42 +356,47 @@ export default function LandingPage() {
                 </BentoCard>
               </Reveal>
             ))}
+          </div>
 
-            {/* Multi-Department card - full width, pills always visible */}
-            <Reveal delay={0.35}>
-              <BentoCard className="md:col-span-3" accent="#22c55e">
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#22c55e]/10 flex items-center justify-center flex-shrink-0">
-                      <Users size={20} className="text-[#22c55e]" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold mb-1" style={{ fontFamily: "Syne, sans-serif" }}>
-                        Multi-Department Switching
-                      </h4>
-                      <p className="text-white/40 text-sm">
-                        Instantly switch between Health, Agriculture & Education ministries
-                      </p>
-                    </div>
+          {/* ROW 3: Full width Multi-Department card */}
+          <Reveal delay={0.35}>
+            <BentoCard className="w-full" accent="#22c55e">
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#22c55e]/10 flex items-center justify-center flex-shrink-0">
+                    <Users size={20} className="text-[#22c55e]" />
                   </div>
-                  {/* All 3 pills always visible in a row */}
-                  <div className="flex flex-row gap-3 flex-shrink-0">
-                    {deptPills.map((d, i) => (
-                      <span
-                        key={i}
-                        className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm border text-white/70 whitespace-nowrap font-medium"
-                        style={{ background: d.color + "15", borderColor: d.color + "40" }}
-                      >
-                        <span>{d.icon}</span>
-                        <span>{d.label}</span>
-                      </span>
-                    ))}
+                  <div>
+                    <h4 className="font-bold text-base mb-1" style={{ fontFamily: "Syne, sans-serif" }}>
+                      Multi-Department Switching
+                    </h4>
+                    <p className="text-white/40 text-sm">
+                      Instantly switch between Health, Agriculture & Education ministries
+                    </p>
                   </div>
                 </div>
-              </BentoCard>
-            </Reveal>
+                {/* All 3 pills always fully visible */}
+                <div className="flex flex-row gap-3 flex-shrink-0">
+                  {deptPills.map((d, i) => (
+                    <motion.span
+                      key={i}
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm border font-medium whitespace-nowrap"
+                      style={{
+                        background: d.color + "15",
+                        borderColor: d.color + "40",
+                        color: d.color,
+                      }}
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <span>{d.icon}</span>
+                      <span>{d.label}</span>
+                    </motion.span>
+                  ))}
+                </div>
+              </div>
+            </BentoCard>
+          </Reveal>
 
-          </div>
         </div>
       </section>
 
